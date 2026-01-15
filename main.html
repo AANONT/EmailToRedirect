@@ -6,8 +6,6 @@
 </head>
 <body>
   <h2>Send your email</h2>
-  <button id="sendEmailBtn">Send Email / ارسال ایمیل</button>
-
   <p id="instructions"></p>
 
   <script>
@@ -22,15 +20,14 @@
 
     const mailtoLink = `mailto:${to}?subject=${subject}&body=${body}`;
 
-    const btn = document.getElementById('sendEmailBtn');
     const instructions = document.getElementById('instructions');
 
-    btn.onclick = () => {
-      window.location.href = mailtoLink;
-    };
+    // Attempt to open the user's default email client automatically
+    window.location.href = mailtoLink;
 
+    // Show fallback instructions in case the automatic redirect fails
     instructions.innerHTML = `
-      If clicking the button does not open your email client, copy the text below into your email:<br>
+      If your email client did not open automatically, copy the text below into your email:<br><br>
       <strong>To:</strong> ${to}<br>
       <strong>Subject:</strong> ${decodeURIComponent(subject)}<br>
       <strong>Body:</strong><br>${decodeURIComponent(body).replace(/\n/g, '<br>')}
