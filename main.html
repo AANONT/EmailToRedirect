@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Send Email</title>
+</head>
+<body>
+  <h2>Send your email</h2>
+  <button id="sendEmailBtn">Send Email / ارسال ایمیل</button>
+
+  <p id="instructions"></p>
+
+  <script>
+    function getQueryParam(param) {
+      const urlParams = new URLSearchParams(window.location.search);
+      return urlParams.get(param) || '';
+    }
+
+    const to = getQueryParam('to');
+    const subject = getQueryParam('subject');
+    const body = getQueryParam('body');
+
+    const mailtoLink = `mailto:${to}?subject=${subject}&body=${body}`;
+
+    const btn = document.getElementById('sendEmailBtn');
+    const instructions = document.getElementById('instructions');
+
+    btn.onclick = () => {
+      window.location.href = mailtoLink;
+    };
+
+    instructions.innerHTML = `
+      If clicking the button does not open your email client, copy the text below into your email:<br>
+      <strong>To:</strong> ${to}<br>
+      <strong>Subject:</strong> ${decodeURIComponent(subject)}<br>
+      <strong>Body:</strong><br>${decodeURIComponent(body).replace(/\n/g, '<br>')}
+    `;
+  </script>
+</body>
+</html>
